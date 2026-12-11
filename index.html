@@ -48,7 +48,7 @@
   <!-- MAIN -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
 
-    <!-- LEFT (8 COLS): GIÁ HIỆN TẠI + CÁC MỤC (TRONG ĐÓ CÓ MỤC BIỂU ĐỒ RIÊNG) -->
+    <!-- LEFT (8 COLS): GIÁ HIỆN TẠI + CÁC MỤC (BIỂU ĐỒ Ở MỤC RIÊNG) -->
     <div class="lg:col-span-8 flex flex-col gap-4">
 
       <!-- KHUNG GIÁ HIỆN TẠI RIÊNG BIỆT -->
@@ -81,7 +81,7 @@
         </div>
       </div>
 
-      <!-- CÁC MỤC CHỨC NĂNG (BIỂU ĐỒ NẰM Ở MỤC RIÊNG) -->
+      <!-- CÁC MỤC CHỨC NĂNG -->
       <div class="panel-card p-4">
         <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3 mb-4">
           <button onclick="switchTab('overview')" id="tab-overview" class="subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">
@@ -244,6 +244,7 @@
 
   <script>
     const MT5_FEED_URL = "https://api.jsonbin.io/v3/b/6b1bc3ff75de94618d52db5a/latest";
+    const MT5_MASTER_KEY = "$2a$10$q1e1hAHQDt5mVWNOQAfV8O3EMO.py926jta4WYuaLUO8IF62B4Lki";
     const MT5_POLL_MS = 1000;
 
     let currentSymbol = 'XAUUSDm';
@@ -431,7 +432,10 @@
 
     async function pollMt5Feed() {
       try {
-        const res = await fetch(`${MT5_FEED_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`${MT5_FEED_URL}?t=${Date.now()}`, {
+          cache: 'no-store',
+          headers: { 'X-Master-Key': MT5_MASTER_KEY }
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const raw = await res.json();
         const data = raw.record ? raw.record : raw;
