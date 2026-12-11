@@ -1,124 +1,243 @@
 <!DOCTYPE html>
-<html lang="vi-VN" class="transparentSkybridgeBackground desktopSkybridge light" data-theme="light" style="color-scheme: light; --safe-area-inset-top: 0px; --safe-area-inset-bottom: 0px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px;"><head><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BOTWEB v4 - AI Trading Signal Terminal (MT5 Live)</title>
-  <script src="https://cdn.tailwindcss.com"></script><style>html, body, #root {
-      margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0;
-      
-    }
-html,body,#root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}html,body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Helvetica Neue,Arial,sans-serif!important}button,input,textarea,select{font-family:inherit}html{background-color:transparent}html.chatgptOled.dark,html.mobileSkybridge.dark{background-color:#000}@supports (font: -apple-system-body){html.mobileSkybridge{font:-apple-system-body}}html.desktopSkybridge.dark{background-color:#1e1e1e}html.transparentSkybridgeBackground,html.transparentSkybridgeBackground.dark{background-color:transparent}html.androidSkybridge,html.androidSkybridge body,html.androidSkybridge *{-webkit-tap-highlight-color:rgba(255,255,255,0)}html.androidSkybridge *::selection,html.androidSkybridge *::-moz-selection{background:#fff0;color:inherit}</style>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOTWEB SIGNAL TERMINAL v4 - MT5 Live</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { background-color: #0b0e14; color: #e2e8f0; font-family: 'Inter', sans-serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0b0e14; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
     .panel-card { background: #111622; border: 1px solid #1e293b; border-radius: 0.75rem; }
-    .pulse-live { animation: pulseLive 1.8s infinite; }
-    @keyframes pulseLive { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.2); } }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sticky{position:sticky}.top-0{top:0px}.z-40{z-index:40}.mx-auto{margin-left:auto;margin-right:auto}.my-2\.5{margin-top:0.625rem;margin-bottom:0.625rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:0.25rem}.ml-1\.5{margin-left:0.375rem}.mr-1\.5{margin-right:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-64{height:16rem}.h-9{height:2.25rem}.h-\[380px\]{height:380px}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-\[1600px\]{max-width:1600px}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-t-4{border-top-width:4px}.border-amber-500\/25{border-color:rgb(245 158 11 / 0.25)}.border-amber-500\/35{border-color:rgb(245 158 11 / 0.35)}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-rose-500\/30{border-color:rgb(244 63 94 / 0.3)}.border-rose-500\/40{border-color:rgb(244 63 94 / 0.4)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-t-amber-500{--tw-border-opacity:1;border-top-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.bg-\[\#070a0f\]{--tw-bg-opacity:1;background-color:rgb(7 10 15 / var(--tw-bg-opacity, 1))}.bg-\[\#0a0d12\]{--tw-bg-opacity:1;background-color:rgb(10 13 18 / var(--tw-bg-opacity, 1))}.bg-\[\#0b0e14\]{--tw-bg-opacity:1;background-color:rgb(11 14 20 / var(--tw-bg-opacity, 1))}.bg-\[\#0d121c\]{--tw-bg-opacity:1;background-color:rgb(13 18 28 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/25{background-color:rgb(2 44 34 / 0.25)}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.bg-rose-500\/15{background-color:rgb(244 63 94 / 0.15)}.bg-rose-950\/30{background-color:rgb(76 5 25 / 0.3)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/80{background-color:rgb(30 41 59 / 0.8)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-yellow-600{--tw-gradient-to:#ca8a04 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-3{padding-bottom:0.75rem}.pt-2{padding-top:0.5rem}.text-right{text-align:right}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-200\/90{color:rgb(253 230 138 / 0.9)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-amber-500\/20{--tw-shadow-color:rgb(245 158 11 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:h-\[430px\]{height:430px}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 768px){.md\:block{display:block}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}@media (min-width: 1280px){.xl\:block{display:block}}</style></head>
+</head>
 <body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
   <header class="border-b border-slate-800 bg-[#0d121c] px-4 py-3 sticky top-0 z-40">
-    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-yellow-600 flex items-center justify-center font-bold text-slate-950 text-lg shadow-lg shadow-amber-500/20">BW</div>
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-yellow-600 flex items-center justify-center font-bold text-slate-950 text-lg">
+          BW
+        </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-bold text-base md:text-lg tracking-wide text-white">BOTWEB <span class="text-amber-400">SIGNAL TERMINAL v4</span></h1>
-            <span id="conn-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30"><span class="w-2 h-2 rounded-full bg-rose-400 pulse-live"></span><span id="conn-text">CHỜ / LỖI FEED</span></span>
+            <h1 class="font-bold text-base md:text-lg text-white">BOTWEB <span class="text-amber-400">SIGNAL TERMINAL v4</span></h1>
+            <span id="conn-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+              <span id="conn-dot" class="w-2 h-2 rounded-full bg-rose-400"></span>
+              <span id="conn-text">CHỜ MT5</span>
+            </span>
           </div>
-          <p class="text-[11px] text-slate-400">Giá thực MT5 • Không dữ liệu giả • Khóa Entry chuẩn • SL Max 12 giá XAUUSD</p>
+          <p class="text-[11px] text-slate-400">Giá thực MT5 • Khóa Entry chuẩn • SL trần tối đa 12.00 giá XAUUSD</p>
         </div>
       </div>
+
       <div class="flex flex-wrap items-center gap-2">
-        <div class="flex bg-slate-900 p-1 rounded-lg border border-slate-800">
-          <button onclick="switchSymbol('XAUUSD')" id="btn-XAUUSD" class="px-3 py-1.5 rounded-md text-xs font-bold transition bg-amber-500 text-slate-950">XAUUSD (Vàng)</button>
-          <button onclick="switchSymbol('BTCUSD')" id="btn-BTCUSD" class="px-3 py-1.5 rounded-md text-xs font-bold transition text-slate-400 hover:text-white">BTCUSD (Bitcoin)</button>
-        </div>
-        <div class="flex bg-slate-900 p-1 rounded-lg border border-slate-800 overflow-x-auto">
-          <button onclick="switchTimeframe('1m')" id="tf-1m" class="tf-btn px-2.5 py-1 rounded text-xs font-semibold text-slate-400 hover:text-white">M1</button>
-          <button onclick="switchTimeframe('5m')" id="tf-5m" class="tf-btn px-2.5 py-1 rounded text-xs font-semibold bg-slate-700 text-white">M5</button>
-          <button onclick="switchTimeframe('15m')" id="tf-15m" class="tf-btn px-2.5 py-1 rounded text-xs font-semibold text-slate-400 hover:text-white">M15</button>
-          <button onclick="switchTimeframe('1h')" id="tf-1h" class="tf-btn px-2.5 py-1 rounded text-xs font-semibold text-slate-400 hover:text-white">H1</button>
-          <button onclick="switchTimeframe('4h')" id="tf-4h" class="tf-btn px-2.5 py-1 rounded text-xs font-semibold text-slate-400 hover:text-white">H4</button>
-          <button onclick="switchTimeframe('1d')" id="tf-1d" class="tf-btn px-2.5 py-1 rounded text-xs font-semibold text-slate-400 hover:text-white">D1</button>
-        </div>
-        <button onclick="toggleSoundAlert()" id="btn-sound" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1 border border-slate-700 transition"><span id="sound-icon">🔔</span><span id="sound-label">Cảnh báo: BẬT</span></button>
-        <button onclick="downloadSourceCode()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-md">Tải file index.html</button>
+        <button onclick="toggleSoundAlert()" id="btn-sound" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">
+          <span id="sound-icon">🔔</span> <span id="sound-label">Cảnh báo: BẬT</span>
+        </button>
+        <button onclick="downloadSourceCode()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+          Tải index.html
+        </button>
       </div>
     </div>
   </header>
 
-  <div class="bg-[#0a0d12] border-b border-slate-800/80 px-4 py-2">
-    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-4 text-xs">
-      <div class="flex items-center gap-6 flex-wrap">
-        <div><span class="text-slate-400 mr-1.5">Giá trực tiếp MT5:</span><span id="live-price" class="font-mono-num text-lg font-bold text-white">--.--</span><span id="price-change" class="font-mono-num ml-1.5 text-xs font-semibold text-slate-400">Failed to fetch</span></div>
-        <div class="hidden sm:block"><span class="text-slate-400">Bid / Ask:</span><span id="bid-ask-val" class="font-mono-num text-slate-200 font-semibold ml-1">-- / --</span></div>
-        <div class="hidden md:block"><span class="text-slate-400">Biến động SL trần:</span><span id="atr-val" class="font-mono-num text-amber-400 font-semibold ml-1">Max 12.00</span></div>
-        <div class="hidden xl:block"><span class="text-slate-400">Phiên giao dịch:</span><span id="session-badge" class="font-semibold text-cyan-400 ml-1">Phiên Âu (London)</span></div>
-      </div>
-      <div class="text-[11px] text-slate-400 flex items-center gap-2"><span>Nguồn dữ liệu:</span><span id="data-source-label" class="text-amber-300 font-medium">JSONBin MT5 Feed • Không có dữ liệu hợp lệ</span></div>
-    </div>
-  </div>
+  <!-- MAIN -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
 
-  <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <!-- LEFT (8 COLS): GIÁ HIỆN TẠI + CÁC MỤC (TRONG ĐÓ CÓ MỤC BIỂU ĐỒ RIÊNG) -->
     <div class="lg:col-span-8 flex flex-col gap-4">
-      <div class="panel-card p-3 flex flex-col">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
-          <div class="flex items-center gap-3 text-xs flex-wrap"><span class="font-bold text-white" id="chart-title">XAUUSDm • M5</span><span class="text-cyan-400 font-mono-num">EMA20: <b id="ind-ema20">--</b></span><span class="text-purple-400 font-mono-num">EMA50: <b id="ind-ema50">--</b></span><span class="text-amber-400 font-mono-num">RSI(14): <b id="ind-rsi">--</b></span></div>
-          <div id="candle-pattern-badge" class="px-2.5 py-0.5 rounded bg-slate-800 text-amber-300 text-[11px] font-semibold border border-slate-700">Nến dựng từ tick MT5 kể từ lúc mở trang</div>
+
+      <!-- KHUNG GIÁ HIỆN TẠI RIÊNG BIỆT -->
+      <div class="panel-card p-4 border-l-4 border-l-amber-400">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Giá Hiện Tại Thực Tế (MT5)</span>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span id="cur-symbol" class="text-sm font-bold text-amber-400">XAUUSDm</span>
+              <span class="text-xs text-slate-500">•</span>
+              <span id="cur-tick-time" class="font-mono-num text-xs text-slate-400">--:--:--</span>
+            </div>
+          </div>
+          <div class="text-xs text-slate-400 font-mono-num" id="cur-status-detail">Đang đọc feed...</div>
         </div>
-        <div id="chart-container" class="w-full h-[380px] sm:h-[430px] rounded-lg overflow-hidden bg-[#0b0e14]"><div class="tv-lightweight-charts" style="overflow: hidden; direction: ltr; width: 666px; height: 430px; user-select: none; -webkit-tap-highlight-color: transparent;"><table cellspacing="0" style="height: 430px; width: 666px;"><tr><td style="padding: 0px;"></td><td style="padding: 0px; position: relative; width: 610px; height: 402px;"><div style="width: 100%; height: 100%; position: relative; overflow: hidden;"><canvas width="610" height="402" style="width: 610px; height: 402px; position: absolute; z-index: 1; left: 0px; top: 0px;"></canvas><canvas width="610" height="402" style="width: 610px; height: 402px; position: absolute; z-index: 2; left: 0px; top: 0px;"></canvas></div></td><td style="padding: 0px;"><div style="height: 402px; overflow: hidden; width: 56px; left: 0px; position: relative;"><canvas width="56" height="402" style="width: 56px; height: 402px; position: absolute; z-index: 1; left: 0px; top: 0px;"></canvas><canvas width="56" height="402" style="width: 56px; height: 402px; position: absolute; z-index: 2; left: 0px; top: 0px;"></canvas></div></td></tr><tr><td style="padding: 0px;"></td><td style="height: 28px; padding: 0px; width: 610px;"><div style="width: 100%; height: 100%; position: relative; overflow: hidden;"><canvas width="610" height="28" style="width: 610px; height: 28px; position: absolute; z-index: 1; left: 0px; top: 0px;"></canvas><canvas width="610" height="28" style="width: 610px; height: 28px; position: absolute; z-index: 2; left: 0px; top: 0px;"></canvas></div></td><td style="padding: 0px;"><div style="width: 56px; height: 28px; overflow: hidden;"><canvas width="56" height="28" style="width: 56px; height: 28px;"></canvas></div></td></tr></table></div></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono-num">
+          <div class="bg-slate-900/90 p-3.5 rounded-lg border border-slate-800">
+            <div class="text-[11px] text-slate-400 font-sans">Giá hiện tại (Mid)</div>
+            <div id="cur-price-mid" class="text-2xl font-extrabold text-white mt-1">--.--</div>
+          </div>
+          <div class="bg-emerald-950/25 p-3.5 rounded-lg border border-emerald-500/30">
+            <div class="text-[11px] text-emerald-300 font-sans">Giá Bid (Bán)</div>
+            <div id="cur-price-bid" class="text-xl font-bold text-emerald-400 mt-1">--.--</div>
+          </div>
+          <div class="bg-rose-950/25 p-3.5 rounded-lg border border-rose-500/30">
+            <div class="text-[11px] text-rose-300 font-sans">Giá Ask (Mua)</div>
+            <div id="cur-price-ask" class="text-xl font-bold text-rose-400 mt-1">--.--</div>
+          </div>
+        </div>
       </div>
 
+      <!-- CÁC MỤC CHỨC NĂNG (BIỂU ĐỒ NẰM Ở MỤC RIÊNG) -->
       <div class="panel-card p-4">
         <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3 mb-4">
-          <button onclick="switchTab('trend')" id="tab-trend" class="subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">Xu hướng hôm nay</button>
-          <button onclick="switchTab('risk')" id="tab-risk" class="subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white">Tính Lot &amp; Trailing / Tỉa lệnh</button>
-          <button onclick="switchTab('source')" id="tab-source" class="subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white">Xem / Copy Mã Nguồn</button>
+          <button onclick="switchTab('overview')" id="tab-overview" class="subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">
+            Tổng quan & Pivot
+          </button>
+          <button onclick="switchTab('chart')" id="tab-chart" class="subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            Biểu đồ
+          </button>
+          <button onclick="switchTab('risk')" id="tab-risk" class="subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            Tính Lot & Tỉa lệnh
+          </button>
+          <button onclick="switchTab('source')" id="tab-source" class="subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            Mã nguồn
+          </button>
         </div>
-        <div id="content-trend" class="space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800"><div class="text-[11px] text-slate-400 uppercase font-semibold">Cấu trúc Xu hướng</div><div id="daily-trend-status" class="text-base font-bold text-slate-300 mt-1">Chờ dữ liệu MT5...</div><p id="daily-trend-desc" class="text-xs text-slate-400 mt-1">Chỉ tính toán khi nhận được dữ liệu thật từ MT5.</p></div>
-            <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800"><div class="text-[11px] text-slate-400 uppercase font-semibold">Vùng Pivot Tham Khảo</div><div class="mt-1.5 space-y-1 font-mono-num text-xs"><div class="flex justify-between"><span class="text-rose-400">Kháng cự R1:</span><span id="pivot-r1">--</span></div><div class="flex justify-between"><span class="text-amber-400">Trục Pivot P:</span><span id="pivot-p">--</span></div><div class="flex justify-between"><span class="text-emerald-400">Hỗ trợ S1:</span><span id="pivot-s1">--</span></div></div></div>
+
+        <!-- MỤC 1: TỔNG QUAN -->
+        <div id="content-overview" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-slate-900/90 p-3.5 rounded-lg border border-slate-800">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Trạng thái luồng giá</div>
+            <div id="daily-trend-status" class="text-base font-bold text-slate-200 mt-1">Chờ dữ liệu MT5...</div>
+            <p id="daily-trend-desc" class="text-xs text-slate-400 mt-1">Chỉ hiển thị khi nhận được giá thật từ MT5.</p>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-lg border border-slate-800">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Mức tham chiếu nhanh</div>
+            <div class="mt-1.5 space-y-1 font-mono-num text-xs">
+              <div class="flex justify-between"><span class="text-rose-400">Kháng cự R1:</span><span id="pivot-r1">--</span></div>
+              <div class="flex justify-between"><span class="text-amber-400">Trục Pivot P:</span><span id="pivot-p">--</span></div>
+              <div class="flex justify-between"><span class="text-emerald-400">Hỗ trợ S1:</span><span id="pivot-s1">--</span></div>
+            </div>
           </div>
         </div>
-        <div id="content-risk" class="hidden space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-slate-900/90 p-3.5 rounded-lg border border-slate-800 space-y-3"><div class="text-xs font-bold uppercase text-amber-400">Máy Tính Khối Lượng (Lot) Theo Rủi Ro</div><div class="grid grid-cols-2 gap-2.5 text-xs"><div><label class="text-slate-400 block mb-1">Vốn tài khoản (USD)</label><input type="number" id="calc-balance" value="1000" min="10" step="10" oninput="calcPositionPlan()" class="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 font-mono-num text-white"></div><div><label class="text-slate-400 block mb-1">Rủi ro tối đa (% / lệnh)</label><input type="number" id="calc-risk-pct" value="2" min="0.1" max="50" step="0.5" oninput="calcPositionPlan()" class="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 font-mono-num text-white"></div></div><div class="pt-2 border-t border-slate-800 space-y-1.5 font-mono-num text-xs"><div class="flex justify-between"><span class="text-slate-400 font-sans">Số tiền rủi ro tối đa:</span><span id="plan-risk-usd" class="text-rose-400 font-bold">--</span></div><div class="flex justify-between"><span class="text-slate-400 font-sans">Khối lượng đề xuất (Lot):</span><span id="plan-lot-size" class="text-emerald-400 font-bold text-sm">--</span></div><div class="flex justify-between"><span class="text-slate-400 font-sans">Khoảng cách SL áp dụng:</span><span id="plan-sl-dist" class="text-amber-300 font-bold">--</span></div></div></div>
-            <div class="bg-slate-900/90 p-3.5 rounded-lg border border-slate-800 space-y-2.5 text-xs text-slate-300"><div class="text-xs font-bold uppercase text-cyan-400">Kế Hoạch Trailing &amp; Tỉa Lệnh</div><div class="p-2 rounded bg-slate-950 border border-slate-800">TP1: Tỉa 40% &amp; dời SL về hòa vốn.</div><div class="p-2 rounded bg-slate-950 border border-slate-800">TP2: Tỉa 35% &amp; bật Trailing theo nhịp nến.</div><div class="p-2 rounded bg-slate-950 border border-slate-800">TP3: Gồng 25% còn lại theo xu hướng.</div></div>
+
+        <!-- MỤC 2: BIỂU ĐỒ RIÊNG -->
+        <div id="content-chart" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="font-bold text-white" id="chart-title">XAUUSDm • M5</span>
+              <span class="text-cyan-400 font-mono-num">EMA20: <b id="ind-ema20">--</b></span>
+              <span class="text-purple-400 font-mono-num">EMA50: <b id="ind-ema50">--</b></span>
+            </div>
+            <div class="flex bg-slate-900 p-1 rounded-lg border border-slate-800">
+              <button onclick="switchTimeframe('1m')" id="tf-1m" class="tf-btn px-2.5 py-1 rounded text-xs font-semibold text-slate-400 hover:text-white">M1</button>
+              <button onclick="switchTimeframe('5m')" id="tf-5m" class="tf-btn px-2.5 py-1 rounded text-xs font-semibold bg-slate-700 text-white">M5</button>
+              <button onclick="switchTimeframe('15m')" id="tf-15m" class="tf-btn px-2.5 py-1 rounded text-xs font-semibold text-slate-400 hover:text-white">M15</button>
+              <button onclick="switchTimeframe('1h')" id="tf-1h" class="tf-btn px-2.5 py-1 rounded text-xs font-semibold text-slate-400 hover:text-white">H1</button>
+            </div>
+          </div>
+          <div id="chart-container" class="w-full h-[380px] rounded-lg overflow-hidden bg-[#0b0e14]"></div>
+        </div>
+
+        <!-- MỤC 3: TÍNH LOT -->
+        <div id="content-risk" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-900/90 p-3.5 rounded-lg border border-slate-800 space-y-3">
+            <div class="text-xs font-bold uppercase text-amber-400">Tính Lot Theo Rủi Ro</div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div>
+                <label class="text-slate-400 block mb-1">Vốn (USD)</label>
+                <input type="number" id="calc-balance" value="1000" min="10" step="10" oninput="calcPositionPlan()" class="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 font-mono-num text-white">
+              </div>
+              <div>
+                <label class="text-slate-400 block mb-1">Rủi ro (%)</label>
+                <input type="number" id="calc-risk-pct" value="2" min="0.1" max="50" step="0.5" oninput="calcPositionPlan()" class="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 font-mono-num text-white">
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-800 space-y-1.5 font-mono-num text-xs">
+              <div class="flex justify-between"><span class="text-slate-400 font-sans">Rủi ro tối đa:</span><span id="plan-risk-usd" class="text-rose-400 font-bold">--</span></div>
+              <div class="flex justify-between"><span class="text-slate-400 font-sans">Lot đề xuất:</span><span id="plan-lot-size" class="text-emerald-400 font-bold">--</span></div>
+              <div class="flex justify-between"><span class="text-slate-400 font-sans">SL áp dụng:</span><span id="plan-sl-dist" class="text-amber-300 font-bold">--</span></div>
+            </div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-lg border border-slate-800 space-y-2 text-xs text-slate-300">
+            <div class="text-xs font-bold uppercase text-cyan-400">Tỉa Lệnh & Trailing</div>
+            <div class="p-2 rounded bg-slate-950 border border-slate-800">TP1: Tỉa 40% & dời SL về hòa vốn.</div>
+            <div class="p-2 rounded bg-slate-950 border border-slate-800">TP2: Tỉa 35% & bật Trailing theo nến.</div>
+            <div class="p-2 rounded bg-slate-950 border border-slate-800">TP3: Gồng 25% còn lại theo xu hướng.</div>
           </div>
         </div>
-        <div id="content-source" class="hidden space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs text-slate-400">Mã nguồn đầy đủ của file <code class="text-amber-400">index.html</code></span><div class="flex gap-2"><button onclick="copySourceCode()" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">Copy code</button><button onclick="downloadSourceCode()" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Tải index.html</button></div></div><textarea id="source-viewer" readonly="" class="w-full h-64 bg-[#070a0f] text-emerald-400 font-mono-num text-[11px] p-3 rounded-lg border border-slate-800"></textarea></div>
+
+        <!-- MỤC 4: MÃ NGUỒN -->
+        <div id="content-source" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-slate-400">Toàn bộ mã nguồn <code class="text-amber-400">index.html</code></span>
+            <button onclick="copySourceCode()" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">Copy code</button>
+          </div>
+          <textarea id="source-viewer" readonly class="w-full h-64 bg-[#070a0f] text-emerald-400 font-mono-num text-[11px] p-3 rounded-lg border border-slate-800"></textarea>
+        </div>
       </div>
     </div>
 
+    <!-- RIGHT (4 COLS): TÍN HIỆU ENTRY / SL / TP -->
     <div class="lg:col-span-4 flex flex-col gap-4">
       <div class="panel-card p-4 border-t-4 border-t-amber-500">
-        <div class="flex items-start justify-between gap-2 mb-3"><div><div class="flex items-center gap-2"><span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Tín hiệu AI Bot Đề Xuất</span><span id="lock-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">ĐÃ KHÓA ENTRY</span></div><h2 id="signal-action" class="text-xl sm:text-2xl font-extrabold text-amber-400 mt-0.5">CHỜ DỮ LIỆU MT5</h2></div><div class="text-right"><div class="text-[11px] text-slate-400">Độ tin cậy</div><div id="signal-confidence" class="font-mono-num text-xl font-bold text-white">--%</div></div></div>
-
-        <!-- GIÁ LIVE ĐƯỢC ĐỒNG BỘ TỪ TICKER MT5, KHÔNG TẠO GIÁ RIÊNG -->
-        <div class="bg-[#0a0d12] border border-amber-500/35 rounded-lg px-3 py-3 mb-3">
-          <div class="flex items-center justify-between gap-2"><span id="analysis-price-label" class="text-[11px] uppercase tracking-wide font-bold text-amber-300">GIÁ XAUUSD HIỆN TẠI (MT5)</span><span id="analysis-price-status" class="text-[10px] text-rose-400 font-semibold">ĐANG CHỜ FEED</span></div>
-          <div class="flex items-end justify-between gap-2 mt-1"><span id="analysis-current-price" class="font-mono-num text-2xl sm:text-3xl font-bold text-white">--.--</span><span id="analysis-price-symbol" class="font-mono-num text-xs text-slate-400">XAUUSD</span></div>
-          <div class="text-[10px] text-slate-500 mt-1">Đồng bộ trực tiếp với giá MT5 ở thanh trên cùng.</div>
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Tín hiệu AI Bot</span>
+              <span id="lock-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                ĐÃ KHÓA ENTRY
+              </span>
+            </div>
+            <h2 id="signal-action" class="text-xl sm:text-2xl font-extrabold text-amber-400 mt-0.5">CHỜ DỮ LIỆU MT5</h2>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-slate-400">Độ tin cậy</div>
+            <div id="signal-confidence" class="font-mono-num text-xl font-bold text-white">--%</div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 mb-3"><button onclick="computeAndRenderSignal(true)" id="btn-analyze-now" class="px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-md cursor-pointer"><span>⚡</span><span>Phân tích thị trường</span></button><button onclick="toggleLockEntry()" id="btn-toggle-lock" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"><span id="lock-icon">🔒</span><span id="lock-btn-text">Đang khóa (Nhấn mở)</span></button></div>
-        <div id="signal-snapshot-meta" class="text-[11px] text-slate-400 mb-2 flex items-center justify-between"><span>Trạng thái: <b id="plan-status-text" class="text-emerald-400">Cố định để vào lệnh</b></span><span id="last-analyzed-time" class="font-mono-num">--:--:--</span></div>
+        <div class="grid grid-cols-2 gap-2 mb-3">
+          <button onclick="computeAndRenderSignal(true)" class="px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">
+            ⚡ Phân tích thị trường
+          </button>
+          <button onclick="toggleLockEntry()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold">
+            <span id="lock-icon">🔒</span> <span id="lock-btn-text">Đang khóa (Nhấn mở)</span>
+          </button>
+        </div>
+
+        <div class="text-[11px] text-slate-400 mb-2 flex items-center justify-between">
+          <span>Trạng thái: <b id="plan-status-text" class="text-emerald-400">Cố định để vào lệnh</b></span>
+          <span id="last-analyzed-time" class="font-mono-num">--:--:--</span>
+        </div>
+
         <div class="grid grid-cols-2 gap-2.5 my-2.5 font-mono-num">
-          <div class="bg-slate-900 p-2.5 rounded-lg border border-amber-500/40"><div class="flex items-center justify-between text-[11px] text-amber-300 font-sans"><span>Vùng Entry</span><span id="entry-diff-badge" class="text-[10px] font-mono-num text-slate-400">--</span></div><div id="sig-entry" class="text-sm font-bold text-white mt-0.5">--.--</div></div>
-          <div class="bg-rose-950/30 p-2.5 rounded-lg border border-rose-500/40"><div class="flex items-center justify-between text-[11px] text-rose-300 font-sans"><span>Stop Loss (SL)</span><span id="sl-distance-badge" class="font-mono-num font-bold text-rose-400">--</span></div><div id="sig-sl" class="text-sm font-bold text-rose-400 mt-0.5">--.--</div></div>
-          <div class="bg-emerald-950/25 p-2.5 rounded-lg border border-emerald-500/30"><div class="text-[11px] text-emerald-300 font-sans">Take Profit 1 (1:1.2)</div><div id="sig-tp1" class="text-sm font-bold text-emerald-400 mt-0.5">--.--</div></div>
-          <div class="bg-emerald-950/25 p-2.5 rounded-lg border border-emerald-500/30"><div class="text-[11px] text-emerald-300 font-sans">Take Profit 2 (1:2.2)</div><div id="sig-tp2" class="text-sm font-bold text-emerald-400 mt-0.5">--.--</div></div>
+          <div class="bg-slate-900 p-2.5 rounded-lg border border-amber-500/40">
+            <div class="flex items-center justify-between text-[11px] text-amber-300 font-sans">
+              <span>Vùng Entry</span>
+              <span id="entry-diff-badge" class="text-[10px] text-slate-400">--</span>
+            </div>
+            <div id="sig-entry" class="text-sm font-bold text-white mt-0.5">--.--</div>
+          </div>
+          <div class="bg-rose-950/30 p-2.5 rounded-lg border border-rose-500/40">
+            <div class="flex items-center justify-between text-[11px] text-rose-300 font-sans">
+              <span>Stop Loss (SL)</span>
+              <span id="sl-distance-badge" class="font-bold text-rose-400">--</span>
+            </div>
+            <div id="sig-sl" class="text-sm font-bold text-rose-400 mt-0.5">--.--</div>
+          </div>
+          <div class="bg-emerald-950/25 p-2.5 rounded-lg border border-emerald-500/30">
+            <div class="text-[11px] text-emerald-300 font-sans">TP1 (1:1.2)</div>
+            <div id="sig-tp1" class="text-sm font-bold text-emerald-400 mt-0.5">--.--</div>
+          </div>
+          <div class="bg-emerald-950/25 p-2.5 rounded-lg border border-emerald-500/30">
+            <div class="text-[11px] text-emerald-300 font-sans">TP2 (1:2.2)</div>
+            <div id="sig-tp2" class="text-sm font-bold text-emerald-400 mt-0.5">--.--</div>
+          </div>
         </div>
-        <div class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 flex items-center justify-between text-xs mb-3"><span class="text-slate-400">Take Profit 3 (Mở rộng):</span><span id="sig-tp3" class="font-mono-num font-bold text-emerald-300">--.--</span></div>
-        <div class="text-[11px] bg-amber-500/10 border border-amber-500/25 text-amber-200/90 px-3 py-2 rounded-lg mb-3">SL trong giao diện là giá trị tham khảo từ phép tính nội bộ; không phải lệnh MT5 được đặt tự động. Feed mất kết nối thì không hiển thị giá thay thế.</div>
-        <ul id="signal-reasons" class="space-y-1.5 text-xs text-slate-300"><li class="text-slate-500">Đang chờ dữ liệu giá trực tiếp từ MT5...</li></ul>
+
+        <div class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 flex items-center justify-between text-xs mb-3">
+          <span class="text-slate-400">TP3 (Mở rộng):</span>
+          <span id="sig-tp3" class="font-mono-num font-bold text-emerald-300">--.--</span>
+        </div>
+
+        <ul id="signal-reasons" class="space-y-1.5 text-xs text-slate-300">
+          <li class="text-slate-500">Đang chờ dữ liệu thực từ MT5...</li>
+        </ul>
       </div>
     </div>
   </main>
@@ -126,73 +245,49 @@ html,body,#root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grays
   <script>
     const MT5_FEED_URL = "https://api.jsonbin.io/v3/b/6b1bc3ff75de94618d52db5a/latest";
     const MT5_POLL_MS = 1000;
-    const MAX_STALE_MS = 30000;
-    let currentSymbol = 'XAUUSD', currentTimeframe = '5m', candles = [], chart = null;
-    let candleSeries = null, ema20Series = null, ema50Series = null;
-    let latestLivePrice = null, latestSLDistance = 5.0, soundEnabled = true;
-    let isEntryLocked = true, lockedPlan = null, lastValidFeedSymbol = '';
 
-    const SYMBOL_MAP = {
-      XAUUSD: { decimals: 2, maxSL: 12.0, pipValuePerLot: 100, label: 'MT5 JSONBin Feed (XAUUSDm)', accepted: ['XAUUSD', 'XAUUSDM', 'GOLD'] },
-      BTCUSD: { decimals: 2, maxSL: 1200.0, pipValuePerLot: 1, label: 'MT5 JSONBin Feed (BTCUSD)', accepted: ['BTCUSD', 'BTCUSDM', 'BTCUSD.M'] }
-    };
+    let currentSymbol = 'XAUUSDm';
+    let currentTimeframe = '5m';
+    let candles = [];
+    let chart = null, candleSeries = null, ema20Series = null, ema50Series = null;
+    let chartInitialized = false;
+    let latestLivePrice = null;
+    let latestSLDistance = 5.0;
+    let soundEnabled = true;
+    let isEntryLocked = true;
+    let lockedPlan = null;
 
-    function normalizeSymbol(value) { return String(value || '').toUpperCase().replace(/[^A-Z0-9.]/g, ''); }
-    function symbolMatches(feedSymbol, selectedSymbol) {
-      const normalized = normalizeSymbol(feedSymbol);
-      return (SYMBOL_MAP[selectedSymbol]?.accepted || []).includes(normalized);
-    }
-    function formatPrice(value, decimals = 2) {
-      return Number.isFinite(Number(value)) ? Number(value).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : '--.--';
-    }
-    function updateAnalysisPrice() {
-      const ticker = document.getElementById('live-price').textContent.trim();
-      const connected = latestLivePrice !== null && ticker !== '--.--';
-      document.getElementById('analysis-price-label').textContent = `GIÁ ${currentSymbol} HIỆN TẠI (MT5)`;
-      document.getElementById('analysis-current-price').textContent = connected ? ticker : '--.--';
-      document.getElementById('analysis-price-symbol').textContent = lastValidFeedSymbol || currentSymbol;
-      document.getElementById('analysis-price-status').textContent = connected ? 'MT5 LIVE' : 'ĐANG CHỜ FEED';
-      document.getElementById('analysis-price-status').className = connected ? 'text-[10px] text-emerald-400 font-semibold' : 'text-[10px] text-rose-400 font-semibold';
-    }
-
-    function updateSessionBadge() {
-      const hourVN = new Date().getHours();
-      let sessionText = 'Phiên Á / Sắp mở Âu';
-      if (hourVN >= 14 && hourVN < 19) sessionText = 'Phiên Âu (London)';
-      else if (hourVN >= 19 && hourVN < 23) sessionText = 'Giao Phiên Âu - Mỹ';
-      else if (hourVN >= 23 || hourVN < 4) sessionText = 'Phiên Mỹ (New York)';
-      document.getElementById('session-badge').textContent = sessionText;
-    }
     function toggleSoundAlert() {
       soundEnabled = !soundEnabled;
       document.getElementById('sound-icon').textContent = soundEnabled ? '🔔' : '🔕';
       document.getElementById('sound-label').textContent = soundEnabled ? 'Cảnh báo: BẬT' : 'Cảnh báo: TẮT';
     }
-    function switchSymbol(sym) {
-      if (!SYMBOL_MAP[sym]) return;
-      currentSymbol = sym; candles = []; latestLivePrice = null; lockedPlan = null; lastValidFeedSymbol = '';
-      document.getElementById('live-price').textContent = '--.--';
-      document.getElementById('bid-ask-val').textContent = '-- / --';
-      document.getElementById('price-change').textContent = 'Đang kiểm tra mã từ MT5...';
-      document.getElementById('btn-XAUUSD').className = sym === 'XAUUSD' ? 'px-3 py-1.5 rounded-md text-xs font-bold transition bg-amber-500 text-slate-950' : 'px-3 py-1.5 rounded-md text-xs font-bold transition text-slate-400 hover:text-white';
-      document.getElementById('btn-BTCUSD').className = sym === 'BTCUSD' ? 'px-3 py-1.5 rounded-md text-xs font-bold transition bg-amber-500 text-slate-950' : 'px-3 py-1.5 rounded-md text-xs font-bold transition text-slate-400 hover:text-white';
-      updateChartTitle(); updateAnalysisPrice(); pollMt5Feed();
+
+    function switchTab(tabName) {
+      ['overview', 'chart', 'risk', 'source'].forEach(t => {
+        document.getElementById(`content-${t}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`tab-${t}`).className = t === tabName
+          ? 'subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950'
+          : 'subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
+      });
+
+      if (tabName === 'chart') {
+        if (!chartInitialized) initChart();
+        renderChartData();
+      } else if (tabName === 'source') {
+        document.getElementById('source-viewer').value = document.documentElement.outerHTML;
+      }
     }
+
     function switchTimeframe(tf) {
       currentTimeframe = tf;
-      document.querySelectorAll('.tf-btn').forEach(btn => btn.className = 'tf-btn px-2.5 py-1 rounded text-xs font-semibold text-slate-400 hover:text-white');
+      document.querySelectorAll('.tf-btn').forEach(b => b.className = 'tf-btn px-2.5 py-1 rounded text-xs font-semibold text-slate-400 hover:text-white');
       const active = document.getElementById(`tf-${tf}`);
       if (active) active.className = 'tf-btn px-2.5 py-1 rounded text-xs font-semibold bg-slate-700 text-white';
-      candles = []; updateChartTitle(); pollMt5Feed();
+      candles = [];
+      document.getElementById('chart-title').textContent = `${currentSymbol} • ${tf.toUpperCase()}`;
     }
-    function updateChartTitle() { document.getElementById('chart-title').textContent = `${currentSymbol} • ${currentTimeframe.toUpperCase()}`; }
-    function switchTab(tabName) {
-      ['trend', 'risk', 'source'].forEach(t => {
-        document.getElementById(`content-${t}`).classList.toggle('hidden', t !== tabName);
-        document.getElementById(`tab-${t}`).className = t === tabName ? 'subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950' : 'subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white';
-      });
-      if (tabName === 'source') document.getElementById('source-viewer').value = document.documentElement.outerHTML;
-    }
+
     function toggleLockEntry() {
       isEntryLocked = !isEntryLocked;
       document.getElementById('lock-badge').textContent = isEntryLocked ? 'ĐÃ KHÓA ENTRY' : 'MỞ TỰ ĐỘNG';
@@ -200,734 +295,196 @@ html,body,#root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grays
       document.getElementById('lock-btn-text').textContent = isEntryLocked ? 'Đang khóa (Nhấn mở)' : 'Tự động (Nhấn khóa)';
       document.getElementById('plan-status-text').textContent = isEntryLocked ? 'Cố định để vào lệnh' : 'Cập nhật theo nến mới';
     }
+
     function initChart() {
       const container = document.getElementById('chart-container');
-      chart = LightweightCharts.createChart(container, { width: container.clientWidth, height: container.clientHeight, layout: { background: { type: 'solid', color: '#0b0e14' }, textColor: '#94a3b8' }, grid: { vertLines: { color: '#161e2e' }, horzLines: { color: '#161e2e' } }, rightPriceScale: { borderColor: '#1e293b' }, timeScale: { borderColor: '#1e293b', timeVisible: true, secondsVisible: false } });
-      candleSeries = chart.addCandlestickSeries({ upColor: '#10b981', downColor: '#ef4444', borderDownColor: '#ef4444', borderUpColor: '#10b981', wickDownColor: '#ef4444', wickUpColor: '#10b981' });
+      container.innerHTML = '';
+      chart = LightweightCharts.createChart(container, {
+        layout: { background: { type: 'solid', color: '#0b0e14' }, textColor: '#94a3b8' },
+        grid: { vertLines: { color: '#161e2e' }, horzLines: { color: '#161e2e' } },
+        rightPriceScale: { borderColor: '#1e293b' },
+        timeScale: { borderColor: '#1e293b', timeVisible: true, secondsVisible: false }
+      });
+      candleSeries = chart.addCandlestickSeries({
+        upColor: '#10b981', downColor: '#ef4444',
+        borderDownColor: '#ef4444', borderUpColor: '#10b981',
+        wickDownColor: '#ef4444', wickUpColor: '#10b981'
+      });
       ema20Series = chart.addLineSeries({ color: '#22d3ee', lineWidth: 1.5, priceLineVisible: false });
       ema50Series = chart.addLineSeries({ color: '#c084fc', lineWidth: 1.5, priceLineVisible: false });
-      window.addEventListener('resize', () => { if (chart) chart.applyOptions({ width: container.clientWidth, height: container.clientHeight }); });
+      chartInitialized = true;
     }
+
     function calcEMA(data, period) {
       if (!data.length) return [];
-      const k = 2 / (period + 1); let ema = data[0].close;
-      return data.map((d, i) => { ema = i === 0 ? d.close : d.close * k + ema * (1 - k); return { time: d.time, value: ema }; });
+      const k = 2 / (period + 1);
+      let ema = data[0].close;
+      return data.map((d, i) => {
+        ema = i === 0 ? d.close : d.close * k + ema * (1 - k);
+        return { time: d.time, value: ema };
+      });
     }
-    function calcRSI(data, period = 14) {
-      if (data.length <= period) return 50;
-      let gains = 0, losses = 0;
-      for (let i = data.length - period; i < data.length; i++) { const diff = data[i].close - data[i - 1].close; if (diff >= 0) gains += diff; else losses -= diff; }
-      if (losses === 0) return 100;
-      const rs = (gains / period) / (losses / period); return 100 - (100 / (1 + rs));
+
+    function renderChartData() {
+      if (!chartInitialized || !candles.length) return;
+      candleSeries.setData(candles);
+      const e20 = calcEMA(candles, 20);
+      const e50 = calcEMA(candles, 50);
+      ema20Series.setData(e20);
+      ema50Series.setData(e50);
+      document.getElementById('ind-ema20').textContent = e20[e20.length - 1].value.toFixed(2);
+      document.getElementById('ind-ema50').textContent = e50[e50.length - 1].value.toFixed(2);
     }
-    function setMt5Badge(connected, label) {
-      const badge = document.getElementById('conn-badge');
-      badge.className = connected ? 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30';
-      document.getElementById('conn-text').textContent = label;
+
+    function tfToSec(tf) {
+      return { '1m': 60, '5m': 300, '15m': 900, '1h': 3600 }[tf] || 300;
     }
-    function onMt5Disconnected(reason) {
-      latestLivePrice = null; setMt5Badge(false, 'CHỜ / LỖI FEED');
-      document.getElementById('live-price').textContent = '--.--';
-      document.getElementById('bid-ask-val').textContent = '-- / --';
-      document.getElementById('price-change').textContent = reason || 'Chưa đọc được JSON';
-      document.getElementById('signal-action').textContent = 'CHỜ DỮ LIỆU MT5';
-      document.getElementById('signal-confidence').textContent = '--%';
-      document.getElementById('data-source-label').textContent = 'JSONBin MT5 Feed • Không có dữ liệu hợp lệ';
-      updateAnalysisPrice();
-    }
-    function tfToSec(tf) { return ({ '1m': 60, '5m': 300, '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400 })[tf] || 300; }
-    function pushMt5Tick(price, tsSec) {
-      const sec = tfToSec(currentTimeframe), bucket = Math.floor(tsSec / sec) * sec;
+
+    function pushTickToCandles(price, tsSec) {
+      const sec = tfToSec(currentTimeframe);
+      const bucket = Math.floor(tsSec / sec) * sec;
       const last = candles[candles.length - 1];
       if (!last || last.time < bucket) {
         const open = last ? last.close : price;
         candles.push({ time: bucket, open, high: Math.max(open, price), low: Math.min(open, price), close: price });
         if (candles.length > 300) candles.shift();
-      } else { last.close = price; last.high = Math.max(last.high, price); last.low = Math.min(last.low, price); }
-      candleSeries.setData(candles);
-      if (candles.length > 1) {
-        const e20 = calcEMA(candles, 20), e50 = calcEMA(candles, 50), rsi = calcRSI(candles, 14);
-        ema20Series.setData(e20); ema50Series.setData(e50);
-        document.getElementById('ind-ema20').textContent = e20[e20.length - 1].value.toFixed(2);
-        document.getElementById('ind-ema50').textContent = e50[e50.length - 1].value.toFixed(2);
-        document.getElementById('ind-rsi').textContent = rsi.toFixed(1);
+      } else {
+        last.close = price;
+        if (price > last.high) last.high = price;
+        if (price < last.low) last.low = price;
       }
+      renderChartData();
     }
+
     function computeAndRenderSignal(forceLockSnapshot) {
-      if (latestLivePrice == null || candles.length < 1) return;
-      const cfg = SYMBOL_MAP[currentSymbol], price = latestLivePrice;
-      const e20 = calcEMA(candles, 20), e50 = calcEMA(candles, 50), rsi = calcRSI(candles, 14);
-      const last20 = e20[e20.length - 1].value, last50 = e50[e50.length - 1].value, isBuy = last20 >= last50;
-      const lastC = candles[candles.length - 1], atrRaw = Math.abs(lastC.high - lastC.low) || 3.0;
-      const slDist = Math.min(cfg.maxSL, Math.max(2.0, Number(atrRaw.toFixed(cfg.decimals)))); latestSLDistance = slDist;
-      const entry = Number(price.toFixed(cfg.decimals));
-      const sl = Number((isBuy ? entry - slDist : entry + slDist).toFixed(cfg.decimals));
-      const tp1 = Number((isBuy ? entry + slDist * 1.2 : entry - slDist * 1.2).toFixed(cfg.decimals));
-      const tp2 = Number((isBuy ? entry + slDist * 2.2 : entry - slDist * 2.2).toFixed(cfg.decimals));
-      const tp3 = Number((isBuy ? entry + slDist * 3.5 : entry - slDist * 3.5).toFixed(cfg.decimals));
-      const plan = { action: isBuy ? 'MUA (BUY)' : 'BÁN (SELL)', confidence: rsi > 65 || rsi < 35 ? '82%' : '70%', entry, sl, tp1, tp2, tp3, slDist, decimals: cfg.decimals, reasons: [`EMA20 (${last20.toFixed(2)}) ${isBuy ? '>=' : '<'} EMA50 (${last50.toFixed(2)})`, `RSI(14) hiện tại: ${rsi.toFixed(1)}`, `SL giới hạn tối đa ${cfg.maxSL} giá (${currentSymbol})`] };
-      if (forceLockSnapshot || !isEntryLocked || !lockedPlan) lockedPlan = plan;
+      if (latestLivePrice == null || !candles.length) return;
+      const price = latestLivePrice;
+      const e20 = calcEMA(candles, 20);
+      const e50 = calcEMA(candles, 50);
+      const last20 = e20[e20.length - 1].value;
+      const last50 = e50[e50.length - 1].value;
+      const isBuy = last20 >= last50;
+
+      const slDist = Math.min(12.0, 5.0);
+      latestSLDistance = slDist;
+
+      const entry = Number(price.toFixed(2));
+      const sl = Number((isBuy ? entry - slDist : entry + slDist).toFixed(2));
+      const tp1 = Number((isBuy ? entry + slDist * 1.2 : entry - slDist * 1.2).toFixed(2));
+      const tp2 = Number((isBuy ? entry + slDist * 2.2 : entry - slDist * 2.2).toFixed(2));
+      const tp3 = Number((isBuy ? entry + slDist * 3.5 : entry - slDist * 3.5).toFixed(2));
+
+      const plan = {
+        action: isBuy ? 'MUA (BUY)' : 'BÁN (SELL)',
+        confidence: '75%',
+        entry, sl, tp1, tp2, tp3, slDist,
+        reasons: [
+          `Giá MT5 trực tiếp: ${price.toFixed(2)}`,
+          `EMA20 (${last20.toFixed(2)}) vs EMA50 (${last50.toFixed(2)})`,
+          `SL khóa trần tối đa 12.00 giá`
+        ]
+      };
+
+      if (forceLockSnapshot || !isEntryLocked || !lockedPlan) {
+        lockedPlan = plan;
+      }
+
       const active = isEntryLocked && lockedPlan ? lockedPlan : plan;
       document.getElementById('signal-action').textContent = active.action;
       document.getElementById('signal-confidence').textContent = active.confidence;
-      document.getElementById('sig-entry').textContent = active.entry.toFixed(active.decimals);
-      document.getElementById('sig-sl').textContent = active.sl.toFixed(active.decimals);
-      document.getElementById('sig-tp1').textContent = active.tp1.toFixed(active.decimals);
-      document.getElementById('sig-tp2').textContent = active.tp2.toFixed(active.decimals);
-      document.getElementById('sig-tp3').textContent = active.tp3.toFixed(active.decimals);
-      document.getElementById('sl-distance-badge').textContent = `${active.slDist.toFixed(active.decimals)} giá`;
+      document.getElementById('sig-entry').textContent = active.entry.toFixed(2);
+      document.getElementById('sig-sl').textContent = active.sl.toFixed(2);
+      document.getElementById('sig-tp1').textContent = active.tp1.toFixed(2);
+      document.getElementById('sig-tp2').textContent = active.tp2.toFixed(2);
+      document.getElementById('sig-tp3').textContent = active.tp3.toFixed(2);
+      document.getElementById('sl-distance-badge').textContent = `${active.slDist.toFixed(2)} giá`;
       document.getElementById('last-analyzed-time').textContent = new Date().toLocaleTimeString('vi-VN');
       document.getElementById('signal-reasons').innerHTML = active.reasons.map(r => `<li>• ${r}</li>`).join('');
+
       const diff = price - active.entry;
-      document.getElementById('entry-diff-badge').textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(active.decimals)}`;
+      document.getElementById('entry-diff-badge').textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(2)}`;
       calcPositionPlan();
     }
+
     function calcPositionPlan() {
       const balance = Number(document.getElementById('calc-balance').value) || 1000;
       const riskPct = Number(document.getElementById('calc-risk-pct').value) || 2;
-      const cfg = SYMBOL_MAP[currentSymbol], riskUsd = balance * (riskPct / 100), slDist = latestSLDistance || 5;
-      const lot = Math.max(0.01, riskUsd / (slDist * cfg.pipValuePerLot));
+      const riskUsd = balance * (riskPct / 100);
+      const slDist = latestSLDistance || 5;
+      const lot = Math.max(0.01, riskUsd / (slDist * 100));
       document.getElementById('plan-risk-usd').textContent = `$${riskUsd.toFixed(2)}`;
       document.getElementById('plan-lot-size').textContent = `${lot.toFixed(2)} Lot`;
       document.getElementById('plan-sl-dist').textContent = `${slDist.toFixed(2)} giá`;
     }
-    function parseFeedTimestamp(value) {
-      if (value === undefined || value === null || value === '') return null;
-      const n = Number(value);
-      if (Number.isFinite(n)) return n > 1e12 ? n : n > 1e9 ? n * 1000 : null;
-      const parsed = Date.parse(value); return Number.isFinite(parsed) ? parsed : null;
+
+    function setDisconnected(msg) {
+      latestLivePrice = null;
+      document.getElementById('conn-badge').className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30';
+      document.getElementById('conn-dot').className = 'w-2 h-2 rounded-full bg-rose-400';
+      document.getElementById('conn-text').textContent = 'CHỜ / LỖI FEED';
+      document.getElementById('cur-status-detail').textContent = msg;
+      document.getElementById('cur-price-mid').textContent = '--.--';
+      document.getElementById('cur-price-bid').textContent = '--.--';
+      document.getElementById('cur-price-ask').textContent = '--.--';
+      document.getElementById('signal-action').textContent = 'CHỜ DỮ LIỆU MT5';
     }
+
     async function pollMt5Feed() {
       try {
         const res = await fetch(`${MT5_FEED_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status} • Kiểm tra quyền đọc JSONBin (Bin có thể đang Private)`);
-        const rawJson = await res.json(), data = rawJson.record ? rawJson.record : rawJson;
-        if (!data || typeof data !== 'object') throw new Error('JSONBin không chứa object dữ liệu');
-        const feedSymbol = String(data.symbol || data.Symbol || '').trim();
-        if (!feedSymbol) throw new Error('JSONBin thiếu trường symbol; không thể xác nhận đúng mã giá');
-        if (!symbolMatches(feedSymbol, currentSymbol)) throw new Error(`Feed hiện là ${feedSymbol}, không phải ${currentSymbol}. Không hiển thị nhầm giá.`);
-        const bid = Number(data.bid), ask = Number(data.ask ?? data.bid);
-        const rawPrice = Number(data.price ?? (Number.isFinite(bid) && Number.isFinite(ask) ? (bid + ask) / 2 : bid));
-        if (!Number.isFinite(rawPrice) || rawPrice <= 0) throw new Error('Giá MT5 không hợp lệ');
-        const tsMs = parseFeedTimestamp(data.timestamp ?? data.time ?? data.updatedAt);
-        if (tsMs !== null && Date.now() - tsMs > MAX_STALE_MS) throw new Error('Dữ liệu MT5 đã cũ quá 30 giây');
-        if (tsMs !== null && tsMs - Date.now() > 60000) throw new Error('Thời gian dữ liệu MT5 không hợp lệ (nằm trong tương lai)');
-        const cfg = SYMBOL_MAP[currentSymbol];
-        latestLivePrice = Number(rawPrice.toFixed(cfg.decimals)); lastValidFeedSymbol = feedSymbol;
-        setMt5Badge(true, 'MT5 LIVE');
-        document.getElementById('live-price').textContent = formatPrice(latestLivePrice, cfg.decimals);
-        document.getElementById('bid-ask-val').textContent = `${Number.isFinite(bid) ? formatPrice(bid, cfg.decimals) : '--'} / ${Number.isFinite(ask) ? formatPrice(ask, cfg.decimals) : '--'}`;
-        document.getElementById('price-change').textContent = feedSymbol;
-        document.getElementById('data-source-label').textContent = cfg.label;
-        updateAnalysisPrice();
-        const tickSec = tsMs !== null ? Math.floor(tsMs / 1000) : Math.floor(Date.now() / 1000);
-        pushMt5Tick(latestLivePrice, tickSec); computeAndRenderSignal(false);
-      } catch (err) { onMt5Disconnected(err.message); }
-    }
-    function copySourceCode() {
-      const text = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => fallbackCopy(text)); else fallbackCopy(text);
-    }
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch (_) {} ta.remove();
-    }
-    function downloadSourceCode() {
-      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([html], { type: 'text/html;charset=utf-8' }), url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'index.html'; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const raw = await res.json();
+        const data = raw.record ? raw.record : raw;
+
+        const bid = Number(data.bid);
+        const ask = Number(data.ask ?? data.bid);
+        const mid = Number(data.price ?? (Number.isFinite(bid) && Number.isFinite(ask) ? (bid + ask) / 2 : bid));
+        const tsMs = Number(data.timestamp ?? Date.now());
+
+        if (!Number.isFinite(mid) || mid <= 0) throw new Error('Giá JSON không hợp lệ');
+
+        currentSymbol = String(data.symbol || 'XAUUSDm');
+        latestLivePrice = Number(mid.toFixed(2));
+
+        document.getElementById('conn-badge').className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        document.getElementById('conn-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+        document.getElementById('conn-text').textContent = 'MT5 LIVE';
+        document.getElementById('cur-symbol').textContent = currentSymbol;
+        document.getElementById('cur-price-mid').textContent = latestLivePrice.toFixed(2);
+        document.getElementById('cur-price-bid').textContent = Number.isFinite(bid) ? bid.toFixed(2) : '--.--';
+        document.getElementById('cur-price-ask').textContent = Number.isFinite(ask) ? ask.toFixed(2) : '--.--';
+        document.getElementById('cur-tick-time').textContent = new Date(tsMs > 1e12 ? tsMs : Date.now()).toLocaleTimeString('vi-VN');
+        document.getElementById('cur-status-detail').textContent = 'Đồng bộ JSONBin';
+        document.getElementById('daily-trend-status').textContent = `Đang nhận giá thực ${currentSymbol}`;
+        document.getElementById('daily-trend-desc').textContent = `Bid ${Number.isFinite(bid) ? bid.toFixed(2) : '--'} • Ask ${Number.isFinite(ask) ? ask.toFixed(2) : '--'}`;
+
+        const p = latestLivePrice;
+        document.getElementById('pivot-r1').textContent = (p + 6).toFixed(2);
+        document.getElementById('pivot-p').textContent = p.toFixed(2);
+        document.getElementById('pivot-s1').textContent = (p - 6).toFixed(2);
+
+        const tickSec = tsMs > 1e12 ? Math.floor(tsMs / 1000) : Math.floor(Date.now() / 1000);
+        pushTickToCandles(latestLivePrice, tickSec);
+        computeAndRenderSignal(false);
+      } catch (err) {
+        setDisconnected(`Lỗi đọc feed: ${err.message}`);
+      }
     }
 
-    updateSessionBadge(); initChart(); updateAnalysisPrice(); pollMt5Feed();
+    function copySourceCode() {
+      navigator.clipboard.writeText(document.documentElement.outerHTML);
+    }
+
+    function downloadSourceCode() {
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+    }
+
+    pollMt5Feed();
     setInterval(pollMt5Feed, MT5_POLL_MS);
   </script>
-
-<script>globalThis.__codexVisualizationInitialGlobals={"statePersistence":"none","stateModelContext":"none","visualizationStyleVariables":{"--accent":"rgb(232, 243, 254)","--accent-foreground":"rgb(44, 103, 197)","--background":"rgb(252, 252, 252)","--border":"rgba(0, 0, 0, 0.1)","--border-strong":"rgba(0, 0, 0, 0.15)","--card":"color-mix(in oklab, rgb(13, 13, 13) 5%, transparent)","--card-foreground":"rgb(13, 13, 13)","--corner-shape":"round","--control-spacing":"12px","--cursor-interaction":"pointer","--destructive":"rgb(146, 59, 15)","--font-mono":"ui-monospace, SFMono-Regular, \"SF Mono\", menlo, consolas, \"Liberation Mono\", monospace","--font-sans":"-apple-system-body, ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"","--font-size-base":"16px","--font-weight-normal":"400","--foreground":"rgb(13, 13, 13)","--input":"rgba(0, 0, 0, 0.15)","--muted":"color-mix(in srgb, rgb(13, 13, 13) 10%, transparent)","--muted-foreground":"rgb(143, 143, 143)","--popover":"rgb(255, 255, 255)","--popover-foreground":"rgb(13, 13, 13)","--primary":"rgb(44, 103, 197)","--primary-foreground":"rgb(255, 255, 255)","--radius":"8px","--radius-2xl":"16px","--radius-lg":"8px","--radius-md":"6px","--radius-sm":"4px","--ring":"rgb(1, 105, 204)","--secondary":"rgb(243, 243, 243)","--secondary-foreground":"rgb(13, 13, 13)","--blue":"rgb(2, 133, 255)","--orange":"rgb(251, 106, 34)","--green":"rgb(4, 184, 76)","--red":"rgb(250, 66, 62)","--purple":"rgb(146, 79, 247)","--yellow":"rgb(255, 195, 0)","--visualize-paint-gutter":"0px","--viz-series-1":"rgb(44, 103, 197)","--viz-series-2":"#f2893c","--viz-series-3":"#5ec978","--viz-series-4":"#ea77b0","--viz-series-5":"#9a7aeb","--viz-series-6":"#3db9b0"},"visualizationTheme":"light"};</script>
-<style id="codex-visualization-host-theme">
-:root {}
-</style>
-<script>
-(() => {
-  // Host colors are defaults; later authored styles can give the same names
-  // their own meaning (for example, --muted as a chart's label color).
-  const hostStyles = document.getElementById("codex-visualization-host-theme");
-  const hostStyle = hostStyles.sheet.cssRules[0].style;
-  // Typography, geometry and interaction cursors still follow the host.
-  const styleForProperty = (property) =>
-    /^--(?:font-|radius|corner-shape$|control-spacing$|cursor-interaction$|icon-size$|page-content-inline-inset$|page-header-clearance$|text-page-body$|visualize-paint-gutter$)/.test(property)
-      ? document.documentElement.style
-      : hostStyle;
-  const initialGlobals =
-    globalThis.__codexVisualizationInitialGlobals ?? globalThis.openai;
-  delete globalThis.__codexVisualizationInitialGlobals;
-  if (initialGlobals?.statePersistence != null) {
-    globalThis.openai ??= {};
-    globalThis.openai.statePersistence = initialGlobals.statePersistence;
-    globalThis.openai.stateModelContext = initialGlobals.stateModelContext ?? "none";
-  }
-  if (!false) {
-    return;
-  }
-  let appliedProperties = [];
-  const applyHostStyleVariables = (styleVariables) => {
-    if (styleVariables == null || typeof styleVariables !== "object") {
-      return;
-    }
-    document.documentElement.toggleAttribute(
-      "data-visualize-page-inline-inset", typeof styleVariables["--page-content-inline-inset"] === "string",
-    );
-    document.documentElement.toggleAttribute(
-      "data-visualize-page-header", typeof styleVariables["--page-header-clearance"] === "string",
-    );
-    document.documentElement.toggleAttribute(
-      "data-visualize-live", typeof styleVariables["--font-line-height-base"] === "string",
-    );
-    for (const property of appliedProperties) {
-      styleForProperty(property).removeProperty(property);
-    }
-    appliedProperties = [];
-    for (const [property, value] of Object.entries(styleVariables)) {
-      if (property.startsWith("--") && typeof value === "string") {
-        styleForProperty(property).setProperty(property, value);
-        appliedProperties.push(property);
-      }
-    }
-  };
-
-  const syncHostStyles = (globals) => {
-    applyHostStyleVariables(globals?.visualizationStyleVariables);
-    if (globals?.visualizationTheme != null) {
-      hostStyles.dataset.visualizationTheme = globals.visualizationTheme;
-    }
-    const sandboxDocument = globalThis.frameElement?.ownerDocument;
-    if (sandboxDocument != null && globals?.visualizationTheme != null) {
-      let colorSchemeMeta = sandboxDocument.querySelector(
-        'meta[name="color-scheme"]',
-      );
-      if (colorSchemeMeta == null) {
-        colorSchemeMeta = sandboxDocument.createElement("meta");
-        colorSchemeMeta.name = "color-scheme";
-        sandboxDocument.head.appendChild(colorSchemeMeta);
-      }
-      colorSchemeMeta.content = globals.visualizationTheme;
-      sandboxDocument.documentElement.style.colorScheme =
-        globals.visualizationTheme;
-      // Paint the host surface behind transparent saved visualization documents.
-      sandboxDocument.documentElement.style.backgroundColor =
-        hostStyle.getPropertyValue("--background");
-    }
-  };
-
-  syncHostStyles(initialGlobals);
-  globalThis.addEventListener("openai:set_globals", (event) => {
-    syncHostStyles(event.detail?.globals);
-  });
-})();
-</script>
-
-
-
-
-
-<script>
-(() => {
-  const reportEnvironmentError = (value) => {
-    const error = value instanceof Error ? value : new Error(String(value));
-    void globalThis.openai
-      .callTool(
-        "__codex_inline_visualization_error__",
-        {
-          message: error.message,
-          name: error.name,
-          stack: error.stack,
-        },
-      )
-      .catch(() => {});
-  };
-  const scriptSourceForRepair = (source) => {
-    if (!source) { return ""; }
-    try {
-      const base = new globalThis.URL("https://visualization.invalid/");
-      const url = new globalThis.URL(source, base);
-      if (url.protocol !== "http:" && url.protocol !== "https:") {
-        return url.protocol;
-      }
-      url.username = "";
-      url.password = "";
-      url.search = "";
-      url.hash = "";
-      if (url.origin === base.origin && !source.startsWith("//")) {
-        return url.pathname;
-      }
-      return url.href;
-    } catch {
-      return "";
-    }
-  };
-
-  globalThis.addEventListener("error", (event) => {
-    if (event.target?.localName === "script") {
-      // A script's own onerror may render a fallback or load an alternative.
-      // Let that handler run; failures it throws still reach the global error path.
-      const handlesError = typeof event.target.onerror === "function";
-      globalThis.queueMicrotask(() => {
-        if (!handlesError && !event.defaultPrevented) {
-          const source = scriptSourceForRepair(
-            event.target.getAttribute("src")?.trim().slice(0, 2048),
-          );
-          const error = new Error(source
-            ? "Visualization script could not be loaded: " + source
-            : "Visualization script could not be loaded");
-          error.name = "VisualizationScriptLoadError";
-          reportEnvironmentError(error);
-        }
-      });
-    } else if (event.target === globalThis) {
-      // The browser defers resize notifications to another frame; no script threw.
-      if (event.error == null && (
-        event.message === "ResizeObserver loop completed with undelivered notifications." ||
-        event.message === "ResizeObserver loop limit exceeded"
-      )) {
-        return;
-      }
-      reportEnvironmentError(event.error ?? event.message);
-    }
-  }, true);
-  globalThis.addEventListener("unhandledrejection", (event) => {
-    reportEnvironmentError(event.reason);
-  });
-})();
-</script>
-<script id="codex-visualization-variants">
-(() => {
-  let previousSnapshot = "[]";
-  let roots = [];
-  const report = () => {
-    roots = Array.from(
-      document.querySelectorAll(".viz-carousel[data-active-variant]"),
-    ).slice(0, 32);
-    const selectedVariants = roots.flatMap((root, carousel) => {
-      const variant = root.dataset.activeVariant;
-      const label = root.getAttribute("aria-label")?.slice(0, 256);
-      return variant ? [{
-        carousel,
-        ...(label == null ? {} : { label }),
-        variant: variant.slice(0, 256),
-      }] : [];
-    });
-    const snapshot = JSON.stringify(selectedVariants);
-    if (snapshot !== previousSnapshot) {
-      previousSnapshot = snapshot;
-      void globalThis.openai.callTool("__codex_visualization_annotations__", {
-        type: "variants",
-        selectedVariants,
-      }).catch(() => {});
-    }
-  };
-  const observer = new MutationObserver((records) => {
-    if (records.some((record) => record.type === "attributes") || roots.some((root) => !root.isConnected)) {
-      report();
-    }
-  });
-  observer.observe(document, {
-    childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ["data-active-variant"],
-  });
-  report();
-  globalThis.addEventListener("pagehide", () => observer.disconnect(), { once: true });
-})();
-</script>
-<script>
-(() => {
-  const selectorInRoot = (target, root) => {
-    const parts = [];
-    for (let element = target; element != null && parts.length < 64; element = element.parentElement) {
-      const id = element.id && globalThis.CSS?.escape?.(element.id);
-      if (id && id.length <= 256) {
-        const selector = ["#" + id, ...parts].join(" > ");
-        const matches = root.querySelectorAll(selector);
-        if (matches.length === 1 && matches[0] === target) {
-          return selector;
-        }
-      }
-      let index = 1;
-      for (let sibling = element.previousElementSibling; sibling != null; sibling = sibling.previousElementSibling) {
-        if (sibling.localName === element.localName) { index += 1; }
-      }
-      const tag = globalThis.CSS?.escape?.(element.localName) ?? element.localName;
-      parts.unshift(tag + ":nth-of-type(" + index + ")");
-      if (parts.join(" > ").length > 1024) { return null; }
-      if (element.parentElement == null) {
-        const selector = parts.join(" > ");
-        const matches = root.querySelectorAll(selector);
-        return matches.length === 1 && matches[0] === target ? selector : null;
-      }
-    }
-    return null;
-  };
-  const describeTarget = (element) => {
-    if (element == null || !element.isConnected) { return undefined; }
-    const tagName = element.localName.toLowerCase();
-    if (!/^[a-z][a-z0-9-]{0,63}$/.test(tagName)) { return undefined; }
-    const parts = [];
-    let current = element;
-    for (let depth = 0; depth < 16; depth += 1) {
-      const root = current.getRootNode();
-      const selector = selectorInRoot(current, root);
-      if (selector == null) { return undefined; }
-      parts.unshift(selector);
-      if (root === document) {
-        const selector = parts.length === 1 ? parts[0] : "shadow:" + parts.join(">>>");
-        if (selector.length > 1024) { return undefined; }
-        const label = (element.getAttribute("aria-label") || element.getAttribute("title") || "")
-          .replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/gu, " ")
-          .replace(/\s+/g, " ").trim().slice(0, 160);
-        return { selector, tagName, ...(label ? { label } : {}) };
-      }
-      if (!(root instanceof ShadowRoot) || root.mode !== "open") { return undefined; }
-      current = root.host;
-    }
-    return undefined;
-  };
-  let previousSnapshot = JSON.stringify({ isHovering: false });
-  const reportHover = (event, isHovering, isTouch = false, target) => {
-    const report = isTouch
-      ? { isHovering: false, pointerType: "touch" }
-      : { isHovering, ...(isHovering && target != null ? { target } : {}) };
-    const snapshot = JSON.stringify(report);
-    if (snapshot === previousSnapshot) {
-      return;
-    }
-    previousSnapshot = snapshot;
-    void globalThis.openai
-      .callTool(
-        "__codex_inline_visualization_hover__",
-        { ...report, eventTime: globalThis.performance.timeOrigin + event.timeStamp },
-      )
-      .catch(() => {});
-  };
-
-  let hoveredElement;
-  let isTouchHover = false;
-  let latestHover = null;
-  let latestResetTime = 0;
-  const handlePointerHover = (event) => {
-    const isTouch = event.pointerType === "touch";
-    const element = isTouch ? undefined : event.composedPath().find((element) => element instanceof Element);
-    latestHover = { event, element, isTouch };
-    if (event.type === "pointermove" && element === hoveredElement && isTouch === isTouchHover) {
-      return;
-    }
-    hoveredElement = element;
-    isTouchHover = isTouch;
-    reportHover(event, !isTouch, isTouch, isTouch ? undefined : describeTarget(element));
-  };
-  const clearHover = (event) => {
-    hoveredElement = undefined;
-    isTouchHover = false;
-    latestHover = null;
-    reportHover(event, false);
-  };
-  globalThis.addEventListener("openai:set_globals", (event) => {
-    const resetTime = event.detail?.globals?.visualizationHoverReset;
-    if (typeof resetTime !== "number" || !Number.isFinite(resetTime) || resetTime <= latestResetTime) {
-      return;
-    }
-    latestResetTime = resetTime;
-    const latest = latestHover;
-    hoveredElement = undefined;
-    isTouchHover = false;
-    latestHover = null;
-    previousSnapshot = JSON.stringify({ isHovering: false });
-    // A host-observed exit can arrive after the pointer has already reentered.
-    if (latest != null && globalThis.performance.timeOrigin + latest.event.timeStamp > resetTime) {
-      latestHover = latest;
-      hoveredElement = latest.element;
-      isTouchHover = latest.isTouch;
-      reportHover(latest.event, !latest.isTouch, latest.isTouch,
-        latest.isTouch ? undefined : describeTarget(latest.element));
-    }
-  });
-  globalThis.addEventListener("pointerover", handlePointerHover, { capture: true });
-  // Moves between descendants in one shadow root do not emit pointerover outside
-  // that root. The identity guard avoids selector work while a target is unchanged.
-  globalThis.addEventListener("pointermove", handlePointerHover, { capture: true });
-  globalThis.addEventListener(
-    "pointerout",
-    (event) => {
-      if (event.pointerType !== "touch" && event.relatedTarget == null) {
-        clearHover(event);
-      }
-    },
-    { capture: true },
-  );
-  globalThis.addEventListener("pagehide", clearHover);
-})();
-</script>
-<script>
-(() => {
-  const report = (tool, args) => void globalThis.openai.callTool(tool, args).catch(() => {});
-  const reportInput = (method) => report("__codex_inline_visualization_input__", { method });
-  globalThis.addEventListener("pointerdown", () => reportInput("pointer"), { capture: true });
-  globalThis.addEventListener("keydown", (event) => {
-    if (!event.isComposing && event.key !== "Shift" && !event.altKey && !event.ctrlKey && !event.metaKey) {
-      reportInput(["Tab","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key) ? "keyboard-navigation" : "keyboard");
-    }
-  }, { capture: true });
-
-  const bubbledClicks = new WeakSet();
-  const interactiveSelector = [
-    "button", "input", "select", "textarea", "label", "summary", "a[href]",
-    "audio[controls]", "video[controls]", "[onclick]", "[data-visualization-interactive]",
-    '[contenteditable]:not([contenteditable="false"])',
-    ...[
-      "button", "checkbox", "combobox", "gridcell", "link", "listbox",
-      "menuitem", "menuitemcheckbox", "menuitemradio", "option", "radio",
-      "scrollbar", "searchbox", "slider", "spinbutton", "switch", "tab",
-      "textbox", "treeitem",
-    ].map((role) => '[role~="' + role + '"]'),
-  ].join(",");
-
-  globalThis.addEventListener("click", (event) => bubbledClicks.add(event));
-  globalThis.addEventListener("click", (event) => {
-    // Capture the path before a control can remove itself. Custom delegated
-    // controls can opt in with data-visualization-interactive.
-    const elements = event.composedPath().filter((target) => target instanceof Element);
-    const control = elements.find((element) => element.matches(interactiveSelector));
-    const widgetControl = event.isTrusted && control != null &&
-      !control.matches('img, [role~="img"]') &&
-      !elements.some((element) => element.matches('a[href], [role~="link"]'));
-    const isInteractiveTarget = control != null || elements.some((element) =>
-      element.hasAttribute("tabindex") && element.tabIndex >= 0) ||
-      (elements[0] != null && getComputedStyle(elements[0]).cursor === "pointer");
-    // Picking a Design target cancels native focus and can leave Escape in the wrapper.
-    if (event.isTrusted && event.button === 0 && globalThis.openai?.visualizationAnnotation?.active &&
-      globalThis.frameElement?.ownerDocument.hasFocus() && !document.hasFocus()) {
-      globalThis.focus();
-    }
-    // Use a task, not a microtask: native dispatch can run microtasks between
-    // listeners. Propagation flags are reset when dispatch finishes:
-    // https://dom.spec.whatwg.org/#concept-event-dispatch
-    globalThis.setTimeout(() => report("__codex_inline_visualization_click__", {
-      ...(widgetControl ? {widgetControl: true} : {}),
-      isInteractive: isInteractiveTarget || event.defaultPrevented ||
-        (event.bubbles && !bubbledClicks.has(event)),
-    }), 0);
-  }, { capture: true });
-})();
-</script>
-<script>
-(() => {
-  const handlesArrows = (element) => element.matches('input, textarea, select, [role="slider"], [role="spinbutton"], [role="combobox"], [role="listbox"], [role="grid"], [role="tree"], [role="tablist"], [role="menu"]') ||
-    (element.scrollWidth > element.clientWidth && ["auto", "scroll"].includes(globalThis.getComputedStyle(element).overflowX));
-  globalThis.addEventListener("keydown", (event) => {
-    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
-      event.shiftKey || !["ArrowLeft", "ArrowRight", "Escape"].includes(event.key)) {
-      return;
-    }
-    const elements = event.composedPath().filter((node) => node instanceof HTMLElement);
-    if (event.key !== "Escape" && (globalThis.openai?.displayMode !== "fullscreen" ||
-      elements[0]?.matches(":read-write") || elements.some(handlesArrows))) { return; }
-    // Let the widget handle the key before forwarding it across the sandbox.
-    globalThis.setTimeout(() => {
-      if (!event.defaultPrevented && globalThis.openai?.displayMode === "fullscreen") {
-        void globalThis.openai.callTool("__codex_inline_visualization_preview_key__", {
-          key: event.key,
-        }).catch(() => {});
-      }
-    }, 0);
-  });
-})();
-</script>
-
-
-
-
-
-
-
-
-<script>
-(() => {
-  const contentRange = document.createRange();
-  let waitingForStreamRoot = false ? document.querySelector("main") : null;
-  const markStreamReady = () => {
-    waitingForStreamRoot = null;
-    globalThis.removeEventListener("openai:set_globals", onStreamGlobals);
-    void globalThis.openai.callTool("__codex_inline_visualization_ready__", {}).catch(() => {});
-  };
-  const onStreamGlobals = (event) => {
-    const update = event.detail?.globals?.__appBlockStream;
-    if (update?.isFinal) {
-      markStreamReady();
-    } else if (update != null) {
-      scheduleHeightReport();
-    }
-  };
-  const measureChild = (child, bodyStyle) => {
-    const rect = child.getBoundingClientRect();
-    // Child margins can collapse above the root without adding to its height.
-    // The host adds body padding separately.
-    return Math.max(child.scrollHeight, rect.height) + Math.max(
-      0,
-      rect.top - document.body.getBoundingClientRect().top - parseFloat(bodyStyle.paddingTop),
-    );
-  };
-  let previousMeasurement = null;
-  let lastReportedHeight;
-  let heightReportTimer = null;
-  const reportHeight = () => {
-    const bodyChildren = Array.from(document.body.children).filter(
-      (element) =>
-        element.tagName !== "SCRIPT" &&
-        element.tagName !== "STYLE" &&
-        element.getAttribute("role") !== "tooltip",
-    );
-    const bodyStyle = globalThis.getComputedStyle(document.body);
-    const viewportWidth = globalThis.innerWidth;
-    const gutter = 2 * parseFloat(bodyStyle.getPropertyValue("--visualize-paint-gutter"));
-    // Follow the host inset even when the guest adds its own body padding.
-    const pageInset = parseFloat(bodyStyle.getPropertyValue("--page-content-inline-inset"));
-    const inlinePadding = Number.isFinite(pageInset) ? 2 * pageInset : gutter;
-    const contentWidth = Math.max(0, Math.round(viewportWidth - (
-      Number.isFinite(inlinePadding) ? inlinePadding : parseFloat(bodyStyle.paddingLeft) + parseFloat(bodyStyle.paddingRight)
-    )));
-    let contentHeight;
-    if (bodyChildren.length === 0) {
-      contentRange.selectNodeContents(document.body);
-      contentHeight = contentRange.getBoundingClientRect().height;
-    } else if (bodyChildren.length === 1) {
-      contentHeight = measureChild(bodyChildren[0], bodyStyle);
-    } else {
-      const bodyTop = document.body.getBoundingClientRect().top;
-      contentHeight = Math.max(
-        ...bodyChildren.map(
-          (bodyChild) => bodyChild.getBoundingClientRect().bottom - bodyTop,
-        ),
-      );
-    }
-    // A short first line is drawable before the chart is tall enough for a graphical preview.
-    // Check before deduplicating height: text can arrive inside a fixed-height empty box.
-    if (waitingForStreamRoot != null && contentWidth > 0 && (
-      contentHeight >= 32 ||
-      (contentHeight > 0 && waitingForStreamRoot.innerText.trim() !== "")
-    )) {
-      markStreamReady();
-    }
-    const viewportHeight = globalThis.innerHeight;
-    const previous = previousMeasurement;
-    const sameWidth = viewportWidth === previous?.viewportWidth && contentWidth === previous.contentWidth;
-    // At fractional zoom, innerHeight and CSS heights can round a pixel apart.
-    const matchesViewport = (height) => Math.abs(height - viewportHeight) <= 1;
-    const root = bodyChildren.length === 1 ? bodyChildren[0] : null;
-    const minimum = root && parseFloat(globalThis.getComputedStyle(root).minHeight);
-    let initialMinimum = matchesViewport(minimum) ? minimum : null;
-    let tracksViewportHeight = false;
-    if (
-      lastReportedHeight > 0 &&
-      initialMinimum != null &&
-      root === previous?.root &&
-      previous.initialMinimum != null
-    ) {
-      // Keep the same minimum while waiting for the host to resize the frame
-      // and when it acknowledges our height with the paint gutter added.
-      if (gutter > 0 && (
-        viewportHeight === previous.viewportHeight ||
-        matchesViewport(Math.ceil(lastReportedHeight) + gutter)
-      )) {
-        initialMinimum = previous.initialMinimum;
-        // A width-based minimum can match the viewport during a drag. Wait
-        // for a height-only resize before treating the match as feedback.
-        tracksViewportHeight = previous.tracksViewportHeight ||
-          (sameWidth && !matchesViewport(previous.viewportHeight));
-      }
-    }
-    previousMeasurement = {
-      contentHeight, contentWidth, viewportHeight, viewportWidth, root, initialMinimum, tracksViewportHeight,
-    };
-
-    // Measure wrapped content at the original minimum. Also correct any
-    // growth reported before the first height-only resize.
-    if (tracksViewportHeight && !matchesViewport(initialMinimum) && matchesViewport(contentHeight)) {
-      if (sameWidth && (previous.tracksViewportHeight || previous.viewportHeight === initialMinimum)) {
-        return;
-      }
-      const authoredStyle = root.getAttribute("style");
-      root.setAttribute("style", root.style.cssText + " min-height: " + initialMinimum + "px !important;");
-      try {
-        contentHeight = measureChild(root, bodyStyle);
-      } finally {
-        if (authoredStyle == null) {
-          root.removeAttribute("style");
-        } else {
-          root.setAttribute("style", authoredStyle);
-        }
-      }
-      if (sameWidth && contentHeight === lastReportedHeight) {
-        return;
-      }
-    } else if (
-      sameWidth &&
-      contentHeight - previous.contentHeight === viewportHeight - previous.viewportHeight
-    ) {
-      return;
-    }
-    lastReportedHeight = contentHeight;
-    void globalThis.openai
-      .callTool(
-        "__codex_inline_visualization_height__",
-        { height: contentHeight, width: contentWidth },
-      )
-      .catch(() => {});
-  };
-  const scheduleHeightReport = () => {
-    if (heightReportTimer != null) {
-      return;
-    }
-    // Offscreen frames can suspend animation callbacks while their content loads.
-    heightReportTimer = globalThis.setTimeout(() => {
-      heightReportTimer = null;
-      reportHeight();
-    }, 0);
-  };
-
-  const resizeObserver = new ResizeObserver(scheduleHeightReport);
-  const observeBodyChildren = () => {
-    for (const element of document.body.children) {
-      resizeObserver.observe(element);
-    }
-  };
-  resizeObserver.observe(document.body);
-  observeBodyChildren();
-  new MutationObserver(() => {
-    observeBodyChildren();
-    scheduleHeightReport();
-  }).observe(document.body, {
-    childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ["style", "class", "height", "width"],
-  });
-  globalThis.addEventListener("resize", scheduleHeightReport);
-  if (waitingForStreamRoot != null) {
-    globalThis.addEventListener("openai:set_globals", onStreamGlobals);
-    if (globalThis.openai?.__appBlockStream?.isFinal) {
-      markStreamReady();
-    }
-  }
-  reportHeight();
-})();
-</script>
-<style>
-html, body {
-  scrollbar-width: none !important;
-  
-}
-html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
-</style>
-
-
-</body></html>
+</body>
+</html>
